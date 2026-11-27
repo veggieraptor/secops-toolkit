@@ -29,7 +29,7 @@ def ioc_extractor(input_file, defang):
         urls_found = re.findall(URL_PATTERN, line)
         urls.update(urls_found)
 
-        # I want to avoide to put urls in the domain list
+        # I want to avoid to put urls in the domain list
         line_for_domains = line
         for url in urls_found:
             line_for_domains = line_for_domains.replace(url, " ")
