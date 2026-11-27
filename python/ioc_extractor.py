@@ -5,9 +5,6 @@ from ipaddress import AddressValueError, ip_address
 __version__ = "0.1.0"
 
 PSEUDO_IP_PATTERN = r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}"
-#DOMAIN_PATTERN = r"(?:[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,11}"
-#URL_PATTERN = r"(?:https:\/\/www\.|http:\/\/www\.|https:\/\/|http:\/\/){1}[a-zA-Z0-9]{2,}(?:\.[a-zA-Z0-9\-]{2,})(?:\.[a-zA-Z0-9]{2,})?(?:\/[a-zA-Z0-9]*)*"
-
 DOMAIN_PATTERN = r"(?:\w(?:[\w\-]{0,61}\w)?\.)+\w{2,11}"
 URL_PATTERN = r"(?:https:\/\/www\.|http:\/\/www\.|https:\/\/|http:\/\/){1}\w{2,}(?:\.[\w\-]{2,})(?:\.\w{2,})?(?:\/\w*)*"
 
