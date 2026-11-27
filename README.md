@@ -1,7 +1,7 @@
 # SecOps CLI Toolkit
 A lightweight, native Python and Bash CLI toolkit designed to assist with rapid SOC log triage, indicator extraction, and host posture checks without heavy virtualization overhead.
 
-All tools print their results to stdout, one record per line, following the Unix philosophy: they can be redirected (`>`, `>>`) or piped to other tools (eg. `grep`).
+All tools print their results to stdout: they can be redirected (`>`, `>>`) or piped to other tools (eg. `less`, `head`, `grep`).
 ## Failed Authentication Summary
 `failed_auth_log_summary.py` summarizes failed authentication attempts in a log file, grouped by source IP address and target username. Source IPs that meet or exceed the configured threshold are flagged.
 
