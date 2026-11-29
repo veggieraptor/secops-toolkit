@@ -2,7 +2,7 @@ import argparse
 import re
 from ipaddress import AddressValueError, ip_address
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 PSEUDO_IP_PATTERN = r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}"
 DOMAIN_PATTERN = r"(?:\w(?:[\w\-]{0,61}\w)?\.)+\w{2,11}"
