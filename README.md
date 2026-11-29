@@ -23,7 +23,7 @@ python accepted_auth_log_summary.py path/to/file.log --format text
 JSON output is available as an option but is not yet implemented.
 
 ## IOC Extractor
-`ioc_extractor.py` extracts IPv4 addresses, domains, URLs, and hashes (MD5/SHA-256) from a text or log file, removing duplicates. Optional `--defang ` mode defangs the indicators (eg. `hxxp://`, `1.2.3[.]4`) so they are safe to share to reports.
+`ioc_extractor.py` extracts IPv4 addresses, domains, URLs, and hashes (MD5, SHA-1, SHA-256, SHA-512) from a text or log file, removing duplicates. Optional `--defang ` mode defangs the indicators (eg. `hxxp://`, `1.2.3[.]4`) so they are safe to share to reports.
     
 ```bash
 python ioc_extractor.py path/to/file
