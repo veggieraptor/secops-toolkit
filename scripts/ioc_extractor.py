@@ -1,6 +1,6 @@
 import argparse
 import re
-from ipaddress import AddressValueError, ip_address
+from ipaddress import ip_address
 
 __version__ = "1.0.0"
 
@@ -14,8 +14,9 @@ SHA256_LEN = 64
 SHA512_LEN = 128
 HASH_PATTERN = rf"\b(?:[a-fA-F0-9]{{{MD5_LEN}}}|[a-fA-F0-9]{{{SHA1_LEN}}}|[a-fA-F0-9]{{{SHA256_LEN}}}|[a-fA-F0-9]{{{SHA512_LEN}}})\b"
 
+
 def ioc_extractor(input_file, defang):
-    with open (input_file, "r") as file:
+    with open(input_file, "r") as file:
         file_lines = file.read().splitlines()
 
     ipv4_addresses = set()
@@ -24,7 +25,9 @@ def ioc_extractor(input_file, defang):
     hashes = set()
     for line in file_lines:
         pseudo_ip_addresses_found = re.findall(PSEUDO_IP_PATTERN, line)
-        ipv4_addresses.update([addr for addr in pseudo_ip_addresses_found if is_valid_ipv4(addr)])
+        ipv4_addresses.update(
+            [addr for addr in pseudo_ip_addresses_found if is_valid_ipv4(addr)]
+        )
 
         urls_found = re.findall(URL_PATTERN, line)
         urls.update(urls_found)
@@ -40,7 +43,9 @@ def ioc_extractor(input_file, defang):
         hashes.update(hashes_found)
 
     print("# IOC SUMMARY")
-    print(f"IPs: {len(ipv4_addresses)} | Domains: {len(domains)} | URLs: {len(urls)} | Hashes: {len(hashes)}")
+    print(
+        f"IPs: {len(ipv4_addresses)} | Domains: {len(domains)} | URLs: {len(urls)} | Hashes: {len(hashes)}"
+    )
 
     print("\n## IPs")
     if not ipv4_addresses:
@@ -77,6 +82,7 @@ def ioc_extractor(input_file, defang):
         for hash in sorted(hashes):
             print(f"{classify_hash(hash):<7} {hash}")
 
+
 def is_valid_ipv4(text):
     try:
         ip_address(text)
@@ -84,36 +90,52 @@ def is_valid_ipv4(text):
     except ValueError:
         return False
 
+
 def classify_ip(text):
     addr = ip_address(text)
-    if addr.is_loopback: return "loopback"
-    if addr.is_multicast: return "multicast"
-    if addr.is_reserved: return "reserved"
-    if addr.is_link_local: return "link local"
-    if addr.is_private: return "private"
+    if addr.is_loopback:
+        return "loopback"
+    if addr.is_multicast:
+        return "multicast"
+    if addr.is_reserved:
+        return "reserved"
+    if addr.is_link_local:
+        return "link local"
+    if addr.is_private:
+        return "private"
     return "public"
 
+
 def defang_ip(address):
-    return  address.replace(".", "[.]")
+    return address.replace(".", "[.]")
+
 
 def defang_domain(domain):
-    return  domain.replace(".", "[.]")
+    return domain.replace(".", "[.]")
+
 
 def defang_url(url):
-    url = url.replace("http","hxxp")
-    url = url.replace("HTTP","HxxP")
-    return  url.replace(".", "[.]")
+    url = url.replace("http", "hxxp")
+    url = url.replace("HTTP", "HxxP")
+    return url.replace(".", "[.]")
 
-def find_non_ascii_char(text):# -> list[str]: #Return non-ASCII character in text
+
+def find_non_ascii_char(text):  # -> list[str]: #Return non-ASCII character in text
     return [ch for ch in text if ord(ch) > 127]
+
 
 def classify_hash(hash):
     length = len(hash)
-    if length == MD5_LEN: return "MD5"
-    if length == SHA1_LEN: return "SHA-1"
-    if length == SHA256_LEN: return "SHA-256"
-    if length == SHA512_LEN: return "SHA-512"
+    if length == MD5_LEN:
+        return "MD5"
+    if length == SHA1_LEN:
+        return "SHA-1"
+    if length == SHA256_LEN:
+        return "SHA-256"
+    if length == SHA512_LEN:
+        return "SHA-512"
     return ""
+
 
 def main():
     parser = argparse.ArgumentParser(
@@ -140,6 +162,6 @@ def main():
 
     ioc_extractor(args.input_file, args.defang)
 
+
 if __name__ == "__main__":
     main()
-

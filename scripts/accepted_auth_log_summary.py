@@ -11,14 +11,16 @@ TIMESTAMP_PATTERN = r"\d{4}-\d{1,2}-\d{1,2}T\d{1,2}:\d{1,2}:\d{2}\.\d{6}"
 IP_PATTERN = r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}"
 USER_PATTERN = r"for (?:invalid user )?(\S+) from"
 
+
 class Event:
     def __init__(self, timestamp, ip, target_users):
         self.timestamp = timestamp
         self.ip = ip
         self.target_users = target_users
 
+
 def accepted_auth_log_summary(logfile, output_format):
-    with open (logfile, "r") as file:
+    with open(logfile, "r") as file:
         logfile_lines = file.read().splitlines()
 
     keyword = "accepted"
@@ -45,7 +47,7 @@ def accepted_auth_log_summary(logfile, output_format):
 
     user_accepted_counter = Counter(event.target_users for event in events)
 
-    #grouped: ip > users > timestamp
+    # grouped: ip > users > timestamp
     grouped_events = {}
     for ev in events:
         if ev.ip not in grouped_events:
@@ -85,8 +87,9 @@ def accepted_auth_log_summary(logfile, output_format):
             print(f"{ip}  ({cnt} attempts)")
             for user, tms in grouped_events[ip].items():
                 num_attempts_per_user = len(tms)
-                print(f"   {user:<15} {num_attempts_per_user:>4}x  "
-                      f"{tms[0]} -> {tms[-1]}")
+                print(
+                    f"   {user:<15} {num_attempts_per_user:>4}x  {tms[0]} -> {tms[-1]}"
+                )
 
     elif output_format == "json":
         print("TBD")
@@ -97,7 +100,7 @@ def main():
         prog="accepted_auth_log_summary",
         description=(
             "Summarize accepted authentication attempts in an auth-style log file. Extracts timestamps, source IPs and target usernames from accepted attempts, aggregates them, and flags IPs that exceed the threshold."
-        ), #TODO review the description
+        ),  # TODO review the description
         epilog=(
             "Examples:\n"
             "  %(prog)s data/sample/sample_auth.log\n"
@@ -124,6 +127,6 @@ def main():
 
     accepted_auth_log_summary(args.logfile, args.output_format)
 
+
 if __name__ == "__main__":
     main()
-
